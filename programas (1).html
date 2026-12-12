@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programas · Atado a un Sentimiento · MC Crisálida</title>
+<meta name="description" content="Escuchá los programas completos de Atado a un Sentimiento, jueves de 21 a 23 h por LOS 40 Río Cuarto 89.5 FM.">
+<meta property="og:title" content="Programas · Atado a un Sentimiento"><meta property="og:description" content="Escuchá el programa completo cuando quieras. Jueves 21 a 23 h por LOS 40 Río Cuarto 89.5 FM.">
+<meta property="og:image" content="https://mariand33.github.io/mccrisalida/assets/collage-atado-a-un-sentimiento.png"><meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--rojo:#ff4b3e;--naranja:#ff9f1c;--amarillo:#ffd21f;--verde:#8bd32b;--cian:#22c1e8;--azul:#4a6be0;--noche:#101C35;--oro:#D5B779;--marfil:#F5F3EE}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:#0b1428;color:var(--marfil);font-family:Manrope,system-ui,sans-serif}
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:rgba(16,28,53,.95);backdrop-filter:blur(8px);border-bottom:1px solid rgba(213,183,121,.3)}
+.nav:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--rojo),var(--naranja),var(--amarillo),var(--verde),var(--cian),var(--azul))}
+.nav a{color:var(--marfil);text-decoration:none;font-size:14px;font-weight:700}
+.btn{display:inline-block;background:var(--oro);color:var(--noche)!important;font-weight:800;padding:10px 18px;border-radius:999px;text-decoration:none}
+.ghost{display:inline-block;border:1px solid var(--oro);color:var(--marfil)!important;font-weight:800;padding:10px 18px;border-radius:999px;text-decoration:none}
+.wrap{max-width:900px;margin:auto;padding:48px 16px 72px}
+.k{color:var(--oro);font-size:12px;font-weight:800;letter-spacing:.18em;margin-bottom:6px}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(34px,6vw,56px);line-height:1;margin-bottom:10px}
+h1 span{color:var(--amarillo)}
+h2{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3.4vw,34px);text-transform:uppercase;letter-spacing:.02em;margin:44px 0 8px}
+h3{font-size:22px}
+.lead{max-width:680px;opacity:.9;line-height:1.6;margin-bottom:8px}
+.card{display:grid;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(213,183,121,.25);border-radius:14px;padding:22px;margin-top:14px}
+.card p{font-size:15px;line-height:1.55;opacity:.9}
+.meta{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--oro)}
+audio{width:100%}
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump button{font:700 13px Manrope,sans-serif;background:rgba(255,255,255,.08);color:var(--marfil);border:1px solid rgba(213,183,121,.45);border-radius:999px;padding:8px 14px;cursor:pointer}
+.jump button:hover{background:rgba(213,183,121,.2)}
+.thanks{font-size:13px;opacity:.8;line-height:1.5}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+footer{text-align:center;padding:32px 16px;font-size:14px;color:#aab3c8;border-top:1px solid rgba(213,183,121,.25)}
+footer a{color:var(--oro)}
+</style></head><body>
+<header class="nav"><a href="index.html">← MC Crisálida</a><a class="btn" href="index.html#radio">Escuchar la radio en vivo</a></header>
+<main class="wrap">
+  <div class="k">ATADO A UN SENTIMIENTO · LOS 40 RÍO CUARTO 89.5 FM</div>
+  <h1>Escuchá los <span>programas</span></h1>
+  <p class="lead">Si te perdiste el jueves, acá lo tenés cuando quieras. Las grabaciones nuevas aparecen solas después de cada emisión.</p>
+
+  <div class="card">
+    <div class="meta">PRIMER PROGRAMA · JUEVES 10 DE DICIEMBRE DE 2026</div>
+    <h3>Dame una señal</h3>
+    <p>El debut de Atado a un Sentimiento: música, la columna de Eva sobre Virus y los comercios que nos acompañan.</p>
+    <audio id="ep1" controls preload="none" src="https://github.com/mariand33/mccrisalida/releases/download/programa-01/atado-a-un-sentimiento-01-2026-12-10.mp3"></audio>
+    <div class="jump">
+      <button type="button" data-t="0">Desde el inicio</button>
+      <button type="button" data-t="3310">Columna de Eva</button>
+      <button type="button" data-t="3934">Virus · Dame una señal</button>
+    </div>
+    <p class="thanks">Gracias a Balgas, Hair Rock, Mel Nails, Natura Pilates, Joyas Hasta el Cielo, Marian Studio y Karina Calderón.</p>
+    <div class="cta"><a class="ghost" href="https://github.com/mariand33/mccrisalida/releases/download/programa-01/atado-a-un-sentimiento-01-2026-12-10.mp3">Descargar</a></div>
+  </div>
+
+  <h2>Grabaciones de cada jueves</h2>
+  <div id="grab"></div>
+
+  <div class="card" style="margin-top:36px">
+    <h3>No te pierdas ningún jueves</h3>
+    <p>Agregá el programa a tu calendario: te avisa 15 minutos antes y a las 21 h, todos los jueves.</p>
+    <div class="cta">
+      <a class="btn" href="atado-a-un-sentimiento.ics" download>Agregar al calendario (iPhone, Outlook)</a>
+      <a class="ghost" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Atado%20a%20un%20Sentimiento%20%C2%B7%20LOS%2040%20R%C3%ADo%20Cuarto&dates=20261217T210000/20261217T230000&ctz=America/Argentina/Cordoba&recur=RRULE:FREQ=WEEKLY;BYDAY=TH&location=LOS%2040%20R%C3%ADo%20Cuarto%2089.5%20FM&details=Jueves%20de%2021%20a%2023%20h.%20Escuchalo%20en%20https://mariand33.github.io/mccrisalida/">Agregar a Google Calendar</a>
+    </div>
+  </div>
+</main>
+<footer><p>MC Crisálida · Comunicación · Cultura · Evolución</p><p><a href="index.html">Volver al inicio</a></p></footer>
+<script>
+(function(){
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const ep=document.getElementById("ep1");
+ document.querySelectorAll(".jump button").forEach(b=>b.addEventListener("click",()=>{
+  const t=+b.dataset.t;
+  const go=()=>{ep.currentTime=t;ep.play().catch(()=>{})};
+  if(ep.readyState>=1)go();else{ep.addEventListener("loadedmetadata",go,{once:true});ep.load()}
+ }));
+ document.addEventListener("play",e=>{document.querySelectorAll("audio").forEach(a=>{if(a!==e.target)a.pause()})},true);
+ const box=document.getElementById("grab");
+ const vacio='<p class="lead">Las grabaciones de los próximos jueves van a aparecer acá.</p>';
+ fetch("https://api.github.com/repos/mariand33/mccrisalida/releases?per_page=30")
+  .then(r=>r.json()).then(rs=>{
+   (Array.isArray(rs)?rs:[]).filter(r=>/^grabacion-/.test(r.tag_name)).forEach(r=>{
+    const a=(r.assets||[]).find(x=>/\.mp3$/i.test(x.name));if(!a)return;
+    const d=document.createElement("div");d.className="card";
+    d.innerHTML='<div class="meta">GRABACIÓN DEL PROGRAMA</div><h3>'+esc(r.name||r.tag_name)+'</h3><audio controls preload="none" src="'+esc(a.browser_download_url)+'"></audio><div class="cta"><a class="ghost" href="'+esc(a.browser_download_url)+'">Descargar</a></div>';
+    box.appendChild(d);
+   });
+   if(!box.children.length)box.innerHTML=vacio;
+  }).catch(()=>{box.innerHTML=vacio});
+})();
+</script>
+</body></html>

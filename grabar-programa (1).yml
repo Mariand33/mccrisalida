@@ -1,0 +1,61 @@
+# Guardar en el repositorio como: .github/workflows/grabar-programa.yml
+name: Grabar Atado a un Sentimiento
+
+on:
+  schedule:
+    # Jueves 23:30 UTC = jueves 20:30 en Argentina (sin horario de verano).
+    # Se enciende temprano porque GitHub a veces demora el arranque.
+    - cron: '30 23 * * 4'
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: 'Prueba: grabar solo 2 minutos ahora'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  grabar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      STREAM: https://streaming01.shockmedia.com.ar:9470/stream
+      TZ: America/Argentina/Cordoba
+    steps:
+      - name: Instalar ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Grabar el stream
+        run: |
+          set -e
+          FECHA=$(date +%F)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.prueba }}" = "true" ]; then
+            DUR=120
+            TAG="prueba-$FECHA-$(date +%H%M)"
+          else
+            INICIO=$(date -d "$FECHA 20:58" +%s)
+            FIN=$(date -d "$FECHA 23:05" +%s)
+            AHORA=$(date +%s)
+            if [ "$AHORA" -lt "$INICIO" ]; then sleep $((INICIO-AHORA)); fi
+            DUR=$(( FIN - $(date +%s) ))
+            TAG="grabacion-$FECHA"
+            if [ "$DUR" -lt 300 ]; then echo "Llegó tarde: no queda tiempo de programa"; exit 1; fi
+          fi
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          ffmpeg -hide_banner -loglevel warning \
+            -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 15 \
+            -i "$STREAM" -t "$DUR" -vn -c:a libmp3lame -b:a 96k \
+            -metadata title="Atado a un Sentimiento $FECHA" -metadata artist="MC Crisálida" \
+            "$TAG.mp3"
+          ls -lh "$TAG.mp3"
+
+      - name: Publicar la grabación
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$TAG" "$TAG.mp3" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Atado a un Sentimiento · $(date +'%d/%m/%Y')" \
+            --notes "Grabación automática del programa."
