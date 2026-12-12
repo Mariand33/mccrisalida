@@ -1,0 +1,38 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MC Crisalida//Atado a un Sentimiento//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Atado a un Sentimiento
+X-WR-TIMEZONE:America/Argentina/Cordoba
+BEGIN:VTIMEZONE
+TZID:America/Argentina/Cordoba
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:-0300
+TZOFFSETTO:-0300
+TZNAME:-03
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:atado-a-un-sentimiento-jueves@mccrisalida
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=America/Argentina/Cordoba:20261217T210000
+DTEND;TZID=America/Argentina/Cordoba:20261217T230000
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Atado a un Sentimiento · LOS 40 Río Cuarto
+DESCRIPTION:Jueves de 21 a 23 h por LOS 40 Río Cuarto 89.5 FM. Escuchalo también en https://mariand33.github.io/mccrisalida/
+LOCATION:LOS 40 Río Cuarto 89.5 FM
+URL:https://mariand33.github.io/mccrisalida/
+BEGIN:VALARM
+TRIGGER:-PT15M
+ACTION:DISPLAY
+DESCRIPTION:En 15 minutos: Atado a un Sentimiento
+END:VALARM
+BEGIN:VALARM
+TRIGGER:PT0M
+ACTION:DISPLAY
+DESCRIPTION:Atado a un Sentimiento está al aire
+END:VALARM
+END:VEVENT
+END:VCALENDAR

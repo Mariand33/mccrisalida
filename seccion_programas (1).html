@@ -1,0 +1,76 @@
+<!-- ===== PROGRAMAS · pegar ANTES de la línea <section id="auspiciantes" class="light"> ===== -->
+<style>
+.pr-ep{display:grid;gap:14px;margin-top:14px}
+.pr-meta{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--oro)}
+.pr-ep h3{font-size:22px}
+.pr-ep audio{width:100%}
+.pr-jump{display:flex;flex-wrap:wrap;gap:8px}
+.pr-jump button{font:700 13px Manrope,sans-serif;background:rgba(255,255,255,.08);color:var(--marfil);border:1px solid rgba(213,183,121,.45);border-radius:999px;padding:8px 14px;cursor:pointer}
+.pr-jump button:hover{background:rgba(213,183,121,.2)}
+.pr-thanks{font-size:13px;opacity:.8;line-height:1.5}
+</style>
+<section id="programas"><div class="wrap">
+  <div class="k">PROGRAMAS</div>
+  <h2>Escuchá el programa completo</h2>
+  <p class="lead">Si te perdiste el jueves, acá lo tenés cuando quieras. Las grabaciones nuevas aparecen solas después de cada emisión.</p>
+
+  <div class="card pr-ep">
+    <div class="pr-meta">PRIMER PROGRAMA · JUEVES 10 DE DICIEMBRE DE 2026</div>
+    <h3>Dame una señal</h3>
+    <p>Primera hora del debut de Atado a un Sentimiento por LOS 40 Río Cuarto 89.5 FM: música, la columna de Eva sobre Virus y los comercios que nos acompañan. ¿Qué tema querés escuchar el próximo jueves? Pedilo en el <a href="#chat" style="color:var(--oro)">chat del programa</a> (elegí "Pedido de tema").</p>
+    <audio id="ep1" controls preload="none" src="https://github.com/mariand33/mccrisalida/releases/download/programa-01/atado-a-un-sentimiento-01-2026-12-10.mp3"></audio>
+    <div class="pr-jump">
+      <button type="button" data-t="0">Desde el inicio</button>
+      <button type="button" data-t="3310">Columna de Eva</button>
+      <button type="button" data-t="3934">Virus · Dame una señal</button>
+    </div>
+    <p class="pr-thanks">Gracias a Balgas, Hair Rock, Mel Nails, Natura Pilates, Joyas Hasta el Cielo, Marian Studio y Karina Calderón.</p>
+    <div class="cta"><a class="ghost" href="https://github.com/mariand33/mccrisalida/releases/download/programa-01/atado-a-un-sentimiento-01-2026-12-10.mp3" download>Descargar</a></div>
+  </div>
+
+  <h2 style="margin-top:40px;font-size:clamp(22px,3vw,30px)">Próximos programas</h2>
+  <div id="prGrab"></div>
+
+  <div class="card" style="margin-top:28px">
+    <h3>No te pierdas ningún jueves</h3>
+    <p>Agregá el programa a tu calendario: te avisa 15 minutos antes y a las 21 h, todos los jueves.</p>
+    <div class="cta">
+      <a class="btn" href="atado-a-un-sentimiento.ics" download>Agregar al calendario (iPhone, Outlook)</a>
+      <a class="ghost" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Atado%20a%20un%20Sentimiento%20%C2%B7%20LOS%2040%20R%C3%ADo%20Cuarto&dates=20261217T210000/20261217T230000&ctz=America/Argentina/Cordoba&recur=RRULE:FREQ=WEEKLY;BYDAY=TH&location=LOS%2040%20R%C3%ADo%20Cuarto%2089.5%20FM&details=Jueves%20de%2021%20a%2023%20h.%20Escuchalo%20en%20https://mariand33.github.io/mccrisalida/">Agregar a Google Calendar</a>
+    </div>
+  </div>
+</div></section>
+<script>
+(function(){
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const ep=document.getElementById("ep1");
+ /* botones de salto dentro del programa */
+ document.querySelectorAll(".pr-jump button").forEach(b=>b.addEventListener("click",()=>{
+  const t=+b.dataset.t;
+  const go=()=>{ep.currentTime=t;ep.play().catch(()=>{})};
+  if(ep.readyState>=1)go();else{ep.addEventListener("loadedmetadata",go,{once:true});ep.load()}
+ }));
+ /* una sola cosa suena a la vez: programa grabado o radio en vivo */
+ const bar=document.getElementById("rbar");
+ document.addEventListener("play",e=>{
+  if(e.target.closest&&e.target.closest("#programas")){
+   document.querySelectorAll("#programas audio").forEach(a=>{if(a!==e.target)a.pause()});
+   if(bar&&bar.classList.contains("on")){const r=document.getElementById("rplay");if(r)r.click()}
+  }
+ },true);
+ if(bar)new MutationObserver(()=>{if(bar.classList.contains("on"))document.querySelectorAll("#programas audio").forEach(a=>a.pause())}).observe(bar,{attributes:true,attributeFilter:["class"]});
+ /* grabaciones automáticas: se leen de las "Releases" del repositorio */
+ const box=document.getElementById("prGrab");
+ const vacio='<p class="lead">Las grabaciones de los próximos jueves van a aparecer acá.</p>';
+ fetch("https://api.github.com/repos/mariand33/mccrisalida/releases?per_page=30")
+  .then(r=>r.json()).then(rs=>{
+   (Array.isArray(rs)?rs:[]).filter(r=>/^grabacion-/.test(r.tag_name)).forEach(r=>{
+    const a=(r.assets||[]).find(x=>/\.mp3$/i.test(x.name));if(!a)return;
+    const d=document.createElement("div");d.className="card pr-ep";
+    d.innerHTML='<div class="pr-meta">GRABACIÓN DEL PROGRAMA</div><h3>'+esc(r.name||r.tag_name)+'</h3><audio controls preload="none" src="'+esc(a.browser_download_url)+'"></audio><div class="cta"><a class="ghost" href="'+esc(a.browser_download_url)+'">Descargar</a></div>';
+    box.appendChild(d);
+   });
+   if(!box.children.length)box.innerHTML=vacio;
+  }).catch(()=>{box.innerHTML=vacio});
+})();
+</script>
