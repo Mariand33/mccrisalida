@@ -1,0 +1,53 @@
+name: Grabar programa
+
+# Graba el stream cada jueves y publica el audio como "release" (grabacion-AAAA-MM-DD).
+# 23:55 UTC del jueves = 20:55 en Argentina (arranca 5 minutos antes del programa).
+on:
+  schedule:
+    - cron: "55 23 * * 4"
+  workflow_dispatch:
+    inputs:
+      segundos:
+        description: "Duración en segundos (para probar: 60)"
+        default: "7800"
+
+permissions:
+  contents: write
+
+jobs:
+  grabar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - name: Preparar nombres
+        run: |
+          FECHA=$(TZ=America/Argentina/Cordoba date +%F)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="prueba-$FECHA-$(date +%H%M)"
+          else
+            TAG="grabacion-$FECHA"
+          fi
+          echo "FECHA=$FECHA" >> "$GITHUB_ENV"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+
+      - name: Instalar ffmpeg
+        run: sudo apt-get update -y && sudo apt-get install -y ffmpeg
+
+      - name: Grabar el stream
+        env:
+          STREAM_URL: "https://streaming01.shockmedia.com.ar:9470/stream"
+          SEGUNDOS: ${{ github.event.inputs.segundos || '7800' }}
+        run: |
+          ffmpeg -hide_banner -loglevel warning \
+            -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 10 \
+            -i "$STREAM_URL" -t "$SEGUNDOS" -vn -c:a libmp3lame -b:a 96k "programa-$FECHA.mp3"
+          ls -la programa-*.mp3
+
+      - name: Publicar la grabación
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" "programa-$FECHA.mp3" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Atado a un Sentimiento · $FECHA" \
+            --notes "Grabación del programa del jueves $FECHA."
