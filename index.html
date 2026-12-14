@@ -101,7 +101,7 @@ body{padding-bottom:78px}
 footer{text-align:center;padding:36px 16px;font-size:14px;color:#aab3c8;border-top:1px solid rgba(213,183,121,.25)} footer a{color:var(--oro)}
 @media(max-width:760px){.nav nav a:not(.btn){display:none}}
 </style></head><body>
-<header class="nav"><img src="assets/logo-horizontal.png" alt="MC Crisálida"><nav><a href="#radio">Radio</a><a href="#programa">Programa</a><a href="#auspiciantes">Marcas</a><a href="#universo">Universo</a><a class="btn" data-wa="com" href="#">Quiero ser parte</a></nav></header>
+<header class="nav"><img src="assets/logo-horizontal.png" alt="MC Crisálida"><nav><a href="#radio">Radio</a><a href="#programa">Programa</a><a href="#programas">Programas</a><a href="#auspiciantes">Marcas</a><a href="#universo">Universo</a><a class="btn" data-wa="com" href="#">Quiero ser parte</a></nav></header>
 <div class="hero"><section class="banner" aria-label="Atado a un Sentimiento · LOS 40 Río Cuarto">
   <header class="top">
     <img class="logo" src="assets/logo-los40-riocuarto.webp" alt="LOS 40 Río Cuarto 89.5 FM">
@@ -151,6 +151,55 @@ footer{text-align:center;padding:36px 16px;font-size:14px;color:#aab3c8;border-t
 <section id="programa" class="alt"><div class="wrap"><div class="k">EL PROGRAMA</div><h2>Atado a un Sentimiento</h2><p class="lead">Jueves de 21 a 23 h por LOS 40 Río Cuarto 89.5 FM, con la conducción de Marian Domínguez. Un espacio para conectar música, personas y experiencias.</p>
 <div class="grid"><div class="card"><h3>Música</h3><p>Rock, pop y clásicos.</p></div><div class="card"><h3>Entrevistas</h3><p>Entrevistas y conversaciones.</p></div><div class="card"><h3>Historias</h3><p>Artistas, emprendedores e historias de vida.</p></div><div class="card"><h3>Acústicos</h3><p>Momentos acústicos y contenidos especiales.</p></div></div>
 <div class="cta"><a class="ghost" data-wa="oy" href="#">Mandanos tu audio</a></div></div></section>
+<style>
+.prog-top{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;align-items:start}
+.prog-main{position:relative;overflow:hidden;padding-top:28px;border-color:rgba(255,210,31,.55)}
+.prog-main:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,#ff4b3e,#ff9f1c,#ffd21f,#8bd32b,#22c1e8,#4a6be0)}
+.prog-badge{display:inline-block;background:var(--amarillo);color:#111;font-weight:800;font-size:12px;letter-spacing:.1em;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+.prog-main h3{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,3vw,34px);text-transform:uppercase;letter-spacing:.02em;margin-bottom:8px}
+.prog-fecha{color:var(--oro);font-weight:800;font-size:13px;letter-spacing:.08em;margin-bottom:12px}
+.prog-main p{font-size:15px;opacity:.9;line-height:1.6}
+.prog-main ul{margin:12px 0 0 18px;font-size:14px;line-height:1.7}
+.prog-prox h3{font-size:13px;letter-spacing:.14em;color:var(--oro);margin-bottom:6px}
+.prog-item{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid rgba(213,183,121,.2)}
+.prog-n{flex:none;width:44px;height:44px;border-radius:12px;background:#101C35;display:grid;place-items:center;font:400 22px Anton,sans-serif;color:var(--oro)}
+.prog-item b{display:block;font-size:15px}
+.prog-item small{opacity:.75;font-size:12px}
+@media(max-width:760px){.prog-top{grid-template-columns:1fr}}
+</style>
+<style>
+.prog-item{align-items:flex-start}
+.prog-d{display:block;font-size:13px;opacity:.85;line-height:1.45;margin-top:4px}
+.prog-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1em;color:#111;background:var(--oro);padding:2px 8px;border-radius:999px;margin-bottom:4px}
+.prog-cond{font-size:13px;color:var(--oro);font-weight:800;letter-spacing:.06em;margin-top:14px}
+.prog-det{margin-top:14px;font-size:14px}
+.prog-det summary{cursor:pointer;color:var(--amarillo);font-weight:800}
+.prog-det p{margin-top:8px;line-height:1.7;opacity:.9}
+.prog-det small{display:block;margin-top:8px;opacity:.7}
+.prog-hilo{margin-top:20px;padding:14px 18px;border-left:4px solid var(--oro);background:rgba(255,255,255,.05);border-radius:8px;font-size:14px;line-height:1.6}
+.prog-hilo b{display:block;color:var(--oro);font-size:12px;letter-spacing:.14em;margin-bottom:4px}
+</style>
+<section id="programas" data-v="2"><div class="wrap"><div class="k">PROGRAMAS</div><h2>Los programas</h2><p class="lead">Diciembre es un recorrido: memoria, identidad, fe y esperanza. Cuatro jueves, cuatro historias y una selecci&oacute;n musical que acompa&ntilde;a la reflexi&oacute;n.</p>
+<div class="prog-top">
+<div class="card prog-main"><span class="prog-badge">PROGRAMA 1 &middot; EL COMIENZO DE UN SENTIMIENTO</span>
+<h3>Donde todo comienza</h3>
+<div class="prog-fecha">JUEVES 10 DE DICIEMBRE &middot; 21 A 23 HS &middot; LOS 40 R&Iacute;O CUARTO 89.5 FM</div>
+<p>Un viaje por la m&uacute;sica, los recuerdos y las emociones que nos acompa&ntilde;an a lo largo de la vida. Canciones que nos conectan con nuestra historia, con nuestros afectos, con quienes estuvieron y con aquello que todav&iacute;a so&ntilde;amos construir.</p>
+<p style="margin-top:10px">Un primer encuentro para descubrir que detr&aacute;s de cada canci&oacute;n existe una historia y que, muchas veces, una melod&iacute;a puede expresar aquello que las palabras no consiguen decir.</p>
+<div class="prog-cond">CONDUCE MARIAN DOM&Iacute;NGUEZ</div>
+<details class="prog-det"><summary>Ver la selecci&oacute;n musical</summary>
+<p>Anna (dedicada a mam&aacute;) &middot; Fe &ndash; Jorge Gonz&aacute;lez &middot; Always &ndash; Bon Jovi &middot; M&iacute;rame &ndash; Bravo &middot; Anclado en un recuerdo &ndash; Soda Stereo &middot; Dame una se&ntilde;al &ndash; Virus &middot; Roxette &middot; Keane &middot; Pink y Nate Ruess &middot; Los Gatos &middot; Paul McCartney &middot; Estelares &middot; Tan Bi&oacute;nica &middot; The Cranberries &middot; A-ha &middot; Rod Stewart &middot; FR David &middot; Fito P&aacute;ez &middot; Fabiana Cantilo &middot; Los Enanitos Verdes &middot; Rata Blanca &middot; La Renga &middot; Catupecu Machu</p>
+<small>Es la selecci&oacute;n general, no necesariamente el orden de emisi&oacute;n.</small></details>
+</div>
+<div class="card prog-prox"><h3>PR&Oacute;XIMOS PROGRAMAS</h3>
+<div class="prog-item"><span class="prog-n">2</span><div><b>Las canciones que cuentan nuestra historia</b><small>Jueves 17 de diciembre &middot; 21 h</small><span class="prog-d">Las historias de nuestro Instagram, la canci&oacute;n del egresado de todos los tiempos y un recorrido por Fito P&aacute;ez, Miguel Mateos y Joaqu&iacute;n Sabina.</span></div></div>
+<div class="prog-item"><span class="prog-n">3</span><div><span class="prog-tag">ESPECIAL NAVIDAD &#127876;</span><b>Navidad: cuando el amor se hace presente</b><small>Jueves 24 de diciembre &middot; 21 h</small><span class="prog-d">Los afectos, la familia, la esperanza y el sentido de la Navidad, con la m&uacute;sica como puente hacia lo importante.</span></div></div>
+<div class="prog-item"><span class="prog-n">4</span><div><span class="prog-tag">ESPECIAL FIN DE A&Ntilde;O &#10024;</span><b>ABUNDANCIA &ndash; Una vida que vale la pena compartir</b><small>Jueves 31 de diciembre &middot; 21 h</small><span class="prog-d">Agradecer, revisar el camino recorrido y abrirnos a lo que viene.</span></div></div>
+</div>
+</div>
+<div class="prog-hilo"><b>EL HILO DE DICIEMBRE</b>Recordar qui&eacute;nes somos &middot; Reconocer las historias que nos formaron &middot; Volver a lo esencial &middot; Agradecer y abrirnos a la abundancia.</div>
+<div class="cta"><a class="ghost" data-wa="oy" href="#">Mand&aacute;nos tu historia o tu audio</a></div>
+</div></section>
 <section id="auspiciantes" class="light"><div class="wrap"><div class="k" style="color:#8a6d2f">NOS ACOMPAÑAN</div><h2>Marcas que nos acompañan</h2><p class="lead">Comercios y emprendimientos que suenan en el programa.</p><div class="grid" id="marcas"></div></div></section>
 <style>
 .chat-aire{display:inline-block;margin-bottom:14px;background:#ff4b3e;color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;padding:8px 16px;border-radius:999px}
