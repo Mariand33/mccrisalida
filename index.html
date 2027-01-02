@@ -239,9 +239,6 @@ footer{text-align:center;padding:36px 16px;font-size:14px;color:#aab3c8;border-t
 </div>
 
 <div class="prog-hilo"><b>EL HILO DE DICIEMBRE</b>Recordar qui&eacute;nes somos &middot; Reconocer las historias que nos formaron &middot; Volver a lo esencial &middot; Agradecer y abrirnos a la abundancia.</div>
-<h2 style="margin-top:40px;font-size:clamp(22px,3vw,30px)">Grabaciones de cada jueves</h2>
-<p class="lead" style="margin-bottom:0">Las grabaciones nuevas aparecen solas despu&eacute;s de cada emisi&oacute;n.</p>
-<div id="prGrab"></div>
 <div class="card" style="margin-top:28px">
 <h3>No te pierdas ning&uacute;n jueves</h3>
 <p>Agreg&aacute; el programa a tu calendario: te avisa 15 minutos antes y a las 21 h, todos los jueves.</p>
@@ -269,18 +266,6 @@ footer{text-align:center;padding:36px 16px;font-size:14px;color:#aab3c8;border-t
   }
  },true);
  if(bar)new MutationObserver(()=>{if(bar.classList.contains("on"))document.querySelectorAll("#programas audio").forEach(a=>a.pause())}).observe(bar,{attributes:true,attributeFilter:["class"]});
- const box=document.getElementById("prGrab");
- const vacio='<p class="lead">Las grabaciones de los pr&oacute;ximos jueves van a aparecer ac&aacute;.</p>';
- fetch("https://api.github.com/repos/mariand33/mccrisalida/releases?per_page=30")
-  .then(r=>r.json()).then(rs=>{
-   (Array.isArray(rs)?rs:[]).filter(r=>/^grabacion-/.test(r.tag_name)).forEach(r=>{
-    const a=(r.assets||[]).find(x=>/\.mp3$/i.test(x.name));if(!a)return;
-    const d=document.createElement("div");d.className="card pr-ep";
-    d.innerHTML='<div class="pr-meta">GRABACI&Oacute;N DEL PROGRAMA</div><h3>'+esc(r.name||r.tag_name)+'</h3><audio controls preload="none" src="'+esc(a.browser_download_url)+'"></audio><div class="cta"><a class="ghost" href="'+esc(a.browser_download_url)+'">Descargar</a></div>';
-    box.appendChild(d);
-   });
-   if(!box.children.length)box.innerHTML=vacio;
-  }).catch(()=>{box.innerHTML=vacio});
 })();
 </script>
 <section id="auspiciantes" class="light"><div class="wrap"><div class="k" style="color:#8a6d2f">NOS ACOMPAÑAN</div><h2>Marcas que nos acompañan</h2><p class="lead">Comercios y emprendimientos que suenan en el programa.</p><div class="grid" id="marcas"></div></div></section>
